@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Until We Meet ❤️</title>
+
+  <!-- Google Fonts: Playfair Display for headings (elegant serif), Poppins for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =======================================================
+       CINEMATIC LOADING SCREEN
+       Full-screen loader shown the instant the page opens.
+       A glowing heart pulses (heartbeat animation) while
+       particles drift behind it. Hides itself automatically
+       once the "loading" is complete.
+  ======================================================== -->
+  <section id="loading-screen" class="screen">
+    <div id="loader-particles"></div>
+    <div class="loader-heart">
+      <svg viewBox="0 0 32 29" class="heart-svg" aria-hidden="true">
+        <path d="M16 29 C16 29 0 18.5 0 8.8 C0 3.4 4.2 0 8.6 0 C11.7 0 14.3 1.7 16 4.4 C17.7 1.7 20.3 0 23.4 0 C27.8 0 32 3.4 32 8.8 C32 18.5 16 29 16 29 Z"/>
+      </svg>
+    </div>
+    <p class="loader-text">Welcome To Our Little Universe ❤️</p>
+    <div class="loader-bar"><div class="loader-bar-fill" id="loader-bar-fill"></div></div>
+  </section>
+
+  <!-- =======================================================
+       PASSWORD UNLOCK SCREEN
+       A glassmorphism card that only she can open. Wrong
+       password shakes the card; correct password triggers a
+       heart-explosion transition into the hero section.
+  ======================================================== -->
+  <section id="password-screen" class="screen hidden">
+    <div id="lock-hearts-burst"></div>
+    <div class="glass-card password-card">
+      <div class="lock-icon">🔒</div>
+      <h2 class="script-heading">Only one person can unlock this memory ❤️</h2>
+      <p class="password-sub">Enter the password only you would know...</p>
+      <form id="password-form" autocomplete="off">
+        <input
+          type="password"
+          id="password-input"
+          class="password-input"
+          placeholder="Enter password"
+          aria-label="Password"
+        />
+        <button type="submit" class="btn-primary">Unlock Our Story</button>
+      </form>
+      <p id="password-error" class="password-error hidden">That's not quite it... try again ❤️</p>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       MAIN SITE
+       Everything below is hidden until the password is correct.
+  ======================================================== -->
+  <div id="main-site" class="hidden">
+
+    <!-- Floating cursor heart trail follows the mouse across the whole site -->
+    <div id="cursor-trail-container"></div>
+
+    <!-- Ambient background music control, always visible in a corner -->
+    <button id="music-toggle" class="music-toggle" aria-label="Toggle background music">
+      <span id="music-icon">🎵</span>
+    </button>
+    <audio id="bg-music" src="assets/music/background-music.mp3" loop preload="none"></audio>
+
+    <!-- =====================================================
+         HERO SECTION
+         This section contains the cinematic opening experience:
+         a full-screen greeting with floating hearts, drifting
+         stars, and a soft rose-gold glow.
+    ====================================================== -->
+    <section id="hero" class="section hero-section">
+      <div id="hero-stars" class="stars-layer"></div>
+      <div id="hero-hearts" class="hearts-layer"></div>
+      <div class="hero-glow"></div>
+
+      <div class="hero-content fade-in">
+        <p class="eyebrow">for muss</p>
+        <h1 class="hero-title">Hi Muss <span class="heart-red">❤️</span></h1>
+        <p class="hero-subtitle">You mean the world to me.</p>
+        <p class="hero-tagline">Welcome to our little universe.</p>
+        <a href="#love-story" class="scroll-hint" aria-label="Scroll to our story">
+          <span class="scroll-hint-line"></span>
+          <span>Scroll to begin our story</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         LOVE STORY SECTION
+         An animated vertical timeline that reveals each
+         milestone as the user scrolls past it.
+    ====================================================== -->
+    <section id="love-story" class="section story-section">
+      <div class="section-heading">
+        <p class="eyebrow">our timeline</p>
+        <h2>The Day Our Story Started</h2>
+        <p class="section-sub">April 22, 2025 — the day everything changed.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-line"></div>
+
+        <!-- Timeline item 1 -->
+        <div class="timeline-item reveal-on-scroll">
+          <div class="timeline-dot"></div>
+          <div class="glass-card timeline-card">
+            <span class="timeline-date">April 22, 2025</span>
+            <h3>Our First Conversation</h3>
+            <p>Two strangers, one message, and a spark neither of us expected.
+              What started as a simple "hi" turned into hours we never wanted to end.</p>
+          </div>
+        </div>
+
+        <!-- Timeline item 2 -->
+        <div class="timeline-item reveal-on-scroll">
+          <div class="timeline-dot"></div>
+          <div class="glass-card timeline-card">
+            <span class="timeline-date">The Months After</span>
+            <h3>Our Long Distance Journey</h3>
+            <p>Miles apart but never distant in heart. Every "good morning" and
+              every "goodnight" became a promise that distance couldn't break us.</p>
+          </div>
+        </div>
+
+        <!-- Timeline item 3 -->
+        <div class="timeline-item reveal-on-scroll">
+          <div class="timeline-dot"></div>
+          <div class="glass-card timeline-card">
+            <span class="timeline-date">Every Single Night</span>
+            <h3>Our Late Night Video Calls</h3>
+            <p>Falling asleep on call, laughing at 2 AM, and somehow every
+              conversation still felt like the first one.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MEMORY GALLERY
+         A premium masonry-style photo gallery with glass
+         cards, hover zoom, and a fullscreen lightbox popup.
+    ====================================================== -->
+    <section id="gallery" class="section gallery-section">
+      <div class="section-heading">
+        <p class="eyebrow">memory gallery</p>
+        <h2>Moments We've Kept</h2>
+        <p class="section-sub">Tap any photo to see it up close.</p>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Add / remove .gallery-item blocks freely. Place matching files in assets/images/ -->
+        <div class="gallery-item reveal-on-scroll">
+          <img src="assets/images/photo1.jpg" alt="A memory of us" loading="lazy" />
+          <div class="gallery-overlay"><span>View</span></div>
+        </div>
+        <div class="gallery-item reveal-on-scroll">
+          <img src="assets/images/photo2.jpg" alt="A memory of us" loading="lazy" />
+          <div class="gallery-overlay"><span>View</span></div>
+        </div>
+        <div class="gallery-item reveal-on-scroll">
+          <img src="assets/images/photo3.jpg" alt="A memory of us" loading="lazy" />
+          <div class="gallery-overlay"><span>View</span></div>
+        </div>
+        <div class="gallery-item reveal-on-scroll">
+          <img src="assets/images/photo4.jpg" alt="A memory of us" loading="lazy" />
+          <div class="gallery-overlay"><span>View</span></div>
+        </div>
+        <div class="gallery-item reveal-on-scroll">
+          <img src="assets/images/photo5.jpg" alt="A memory of us" loading="lazy" />
+          <div class="gallery-overlay"><span>View</span></div>
+        </div>
+        <div class="gallery-item reveal-on-scroll">
+          <img src="assets/images/photo6.jpg" alt="A memory of us" loading="lazy" />
+          <div class="gallery-overlay"><span>View</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox popup for gallery images -->
+    <div id="lightbox" class="lightbox hidden">
+      <button id="lightbox-close" class="lightbox-close" aria-label="Close">✕</button>
+      <img id="lightbox-img" src="" alt="Enlarged memory" />
+    </div>
+
+    <!-- =====================================================
+         VIDEO MEMORY SECTION
+         Video cards that preview-play on hover and open a
+         fullscreen modal player on click.
+    ====================================================== -->
+    <section id="videos" class="section videos-section">
+      <div class="section-heading">
+        <p class="eyebrow">video memories</p>
+        <h2>Little Films Of Us</h2>
+        <p class="section-sub">Hover to preview, tap to watch fully.</p>
+      </div>
+
+      <div class="video-grid">
+        <div class="video-card reveal-on-scroll" data-video="assets/videos/video1.mp4">
+          <video muted loop playsinline poster="assets/videos/video1-poster.jpg">
+            <source src="assets/videos/video1.mp4" type="video/mp4" />
+          </video>
+          <div class="video-play-btn">▶</div>
+        </div>
+        <div class="video-card reveal-on-scroll" data-video="assets/videos/video2.mp4">
+          <video muted loop playsinline poster="assets/videos/video2-poster.jpg">
+            <source src="assets/videos/video2.mp4" type="video/mp4" />
+          </video>
+          <div class="video-play-btn">▶</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fullscreen video modal -->
+    <div id="video-modal" class="lightbox hidden">
+      <button id="video-modal-close" class="lightbox-close" aria-label="Close">✕</button>
+      <video id="video-modal-player" controls playsinline></video>
+    </div>
+
+    <!-- =====================================================
+         VOICE NOTE ROOM
+         Glass cards containing playable voice notes with a
+         simple animated waveform.
+    ====================================================== -->
+    <section id="voice-room" class="section voice-section">
+      <div class="section-heading">
+        <p class="eyebrow">voice note room</p>
+        <h2>Hear Me Say It</h2>
+        <p class="section-sub">Some things sound better in a voice than in text.</p>
+      </div>
+
+      <div class="voice-grid">
+        <div class="glass-card voice-card reveal-on-scroll" data-audio="assets/voice/voice1.mp3">
+          <button class="voice-play-btn" aria-label="Play voice note">▶</button>
+          <div class="voice-wave">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <span class="voice-label">"For you"</span>
+        </div>
+        <div class="glass-card voice-card reveal-on-scroll" data-audio="assets/voice/voice2.mp3">
+          <button class="voice-play-btn" aria-label="Play voice note">▶</button>
+          <div class="voice-wave">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <span class="voice-label">"Good morning"</span>
+        </div>
+        <div class="glass-card voice-card reveal-on-scroll" data-audio="assets/voice/voice3.mp3">
+          <button class="voice-play-btn" aria-label="Play voice note">▶</button>
+          <div class="voice-wave">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <span class="voice-label">"Goodnight"</span>
+        </div>
+      </div>
+      <audio id="voice-audio-player"></audio>
+    </section>
+
+    <!-- =====================================================
+         LOVE LETTER SECTION
+         A closed envelope that opens on click, revealing a
+         hand-written style letter with a typewriter animation.
+    ====================================================== -->
+    <section id="love-letter" class="section letter-section">
+      <div class="section-heading">
+        <p class="eyebrow">a letter for you</p>
+        <h2>Something I Need You To Read</h2>
+      </div>
+
+      <div class="envelope-wrapper reveal-on-scroll">
+        <div id="envelope" class="envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter">
+            <p id="letter-text" class="letter-text"></p>
+          </div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-seal">❤️</div>
+        </div>
+        <p id="envelope-hint" class="envelope-hint">Tap the envelope to open</p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         LOVE COUNTER
+         A live counter that ticks up in real time, showing
+         exactly how long we've been "us" since April 22 2025.
+    ====================================================== -->
+    <section id="love-counter" class="section counter-section">
+      <div class="section-heading">
+        <p class="eyebrow">us, in numbers</p>
+        <h2>Since April 22, 2025</h2>
+        <p class="section-sub">And still counting, every single second.</p>
+      </div>
+
+      <div class="counter-grid">
+        <div class="glass-card counter-box">
+          <span class="counter-number" id="counter-days">0</span>
+          <span class="counter-label">Days</span>
+        </div>
+        <div class="glass-card counter-box">
+          <span class="counter-number" id="counter-hours">0</span>
+          <span class="counter-label">Hours</span>
+        </div>
+        <div class="glass-card counter-box">
+          <span class="counter-number" id="counter-minutes">0</span>
+          <span class="counter-label">Minutes</span>
+        </div>
+        <div class="glass-card counter-box">
+          <span class="counter-number" id="counter-seconds">0</span>
+          <span class="counter-label">Seconds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         FINAL SURPRISE SECTION
+         The cinematic ending: a single button that triggers
+         fireworks, a heart explosion, falling rose petals,
+         and a closing message.
+    ====================================================== -->
+    <section id="final-surprise" class="section final-section">
+      <div id="fireworks-canvas-wrapper"><canvas id="fireworks-canvas"></canvas></div>
+      <div id="petals-container"></div>
+
+      <div class="final-content fade-in">
+        <p class="eyebrow">before you go</p>
+        <h2>One Last Thing...</h2>
+        <button id="open-heart-btn" class="btn-primary btn-large">Open My Heart ❤️</button>
+
+        <div id="final-message" class="final-message hidden">
+          <p>Every scroll, every photo, every word here is real —</p>
+          <p>and so is this: <strong>I love you, Muss, today and always.</strong></p>
+          <p class="final-signoff">Until we meet again ❤️</p>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /#main-site -->
+
+  <script src="script.js"></script>
+</body>
+</html>
